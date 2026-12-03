@@ -46,4 +46,3 @@ pipeline {
         }
     }
 }
-```[cite: 1]
