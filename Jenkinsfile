@@ -9,18 +9,14 @@ pipeline {
     stages {
         stage('Build and Test') {
             steps {
-                dir('Calcli') {
-                    bat 'mvn clean verify'
-                }
+                bat 'mvn clean verify'
             }
         }
 
         stage('SonarQube Analysis') {
             steps {
-                dir('Calcli') {
-                    withSonarQubeEnv('SonarQube-Local') {
-                        bat 'mvn sonar:sonar -Dsonar.projectKey=sqa_7cf2d77faad818190de16a0c003c4af49893cdcc'
-                    }
+                withSonarQubeEnv('SonarQube-Local') {
+                    bat 'mvn sonar:sonar -Dsonar.projectKey=sqa_9824afe66030c2094021b0f669eed14f64b235e5'
                 }
             }
         }
