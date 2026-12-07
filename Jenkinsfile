@@ -10,7 +10,7 @@ pipeline {
         stage('Build and Test') {
             steps {
                 dir('Calculator_new') {
-                    sh 'mvn clean verify'
+                    bat 'mvn clean verify'
                 }
             }
         }
@@ -19,7 +19,7 @@ pipeline {
             steps {
                 dir('Calculator_new') {
                     withSonarQubeEnv('SonarQube-Local') {
-                        sh 'mvn sonar:sonar -Dsonar.projectKey=sqa_7cf2d77faad818190de16a0c003c4af49893cdcc'
+                        bat 'mvn sonar:sonar -Dsonar.projectKey=sqa_7cf2d77faad818190de16a0c003c4af49893cdcc'
                     }
                 }
             }
