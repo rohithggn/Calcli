@@ -22,14 +22,14 @@ pipeline {
         }
     }
 
-    post {
+  post {
         success {
             echo 'Build, tests, and SonarQube analysis succeeded.'
-            slackSend(channel: '#jenkins-notifications', message: "SUCCESS: ${env.JOB_NAME} build #${env.BUILD_NUMBER}")
+            slackSend(channel: '#jenkins-notifications', color: 'good', message: "SUCCESS: ${env.JOB_NAME} build #${env.BUILD_NUMBER}", tokenCredentialId: 'slackKey', botUser: true)
         }
         failure {
             echo 'Pipeline failed. Check the Console Output.'
-            slackSend(channel: '#jenkins-notifications', message: "FAILURE: ${env.JOB_NAME} build #${env.BUILD_NUMBER}")
+            slackSend(channel: '#jenkins-notifications', color: 'danger', message: "FAILURE: ${env.JOB_NAME} build #${env.BUILD_NUMBER}", tokenCredentialId: 'slackKey', botUser: true)
         }
     }
 }
