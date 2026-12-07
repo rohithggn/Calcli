@@ -9,7 +9,7 @@ pipeline {
     stages {
         stage('Build and Test') {
             steps {
-                dir('Calculator_new') {
+                dir('Calcli') {
                     bat 'mvn clean verify'
                 }
             }
@@ -17,7 +17,7 @@ pipeline {
 
         stage('SonarQube Analysis') {
             steps {
-                dir('Calculator_new') {
+                dir('Calcli') {
                     withSonarQubeEnv('SonarQube-Local') {
                         bat 'mvn sonar:sonar -Dsonar.projectKey=sqa_7cf2d77faad818190de16a0c003c4af49893cdcc'
                     }
